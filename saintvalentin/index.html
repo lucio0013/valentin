@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Pour mimi aka hugo mon amour</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ENVELOPPE INTRO -->
+<div class="intro-envelope" id="introEnvelope">
+    <div class="envelope-shape">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body"></div>
+        <span>Ouvre-moi 💌</span>
+    </div>
+</div>
+
+<!-- FOND PHOTOS -->
+<div class="background">
+    <img src="photo1.JPEG">
+    <img src="photo2.JPEG">
+    <img src="photo3.JPEG">
+    <img src="photo4.JPEG">
+    <img src="photo6.JPEG">
+    <img src="photo7.JPEG">
+    <img src="photo8.JPEG">
+    <img src="IMG_0927.JPEG">
+    <img src="IMG_1273.JPEG">
+    <img src="IMG_1359.JPEG">
+    <img src="photo9.JPEG">
+    <img src="photo10.JPEG">
+    <img src="photo11.JPEG">
+    <img src="photo12.JPEG">
+    <img src="photo13.JPEG">
+    <img src="photo14.JPEG">
+    <img src="photo15.JPEG">
+    <img src="photo16.JPEG">
+</div>
+
+<!-- PAGE QUESTION -->
+<div class="envelope" id="envelope">
+    <div class="card">
+        <h1>J’ai une question…</h1>
+        <p>Tu veux être mon<br><strong>Saint-Valentin ?</strong></p>
+
+        <div class="buttons">
+            <button id="yes">Oui !!!</button>
+            <button id="no">Non</button>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE FINALE -->
+<div class="final" id="final">
+
+    <div class="audio-container">
+    <audio id="valentineAudio" controls preload="auto">
+        <source src="audio.mp3" type="audio/mpeg">
+        Ton navigateur ne supporte pas l’audio.
+    </audio>
+</div>
+
+    <p class="text">
+         Mon amour, je t’aime si fort, qui aurait pu sur cette terre imaginer que deux cœurs puissent se reconnaître aussi naturellement, comme s’ils s’étaient cherchés à travers le temps. Depuis que tu es là, le monde a changé de couleur, les jours ont pris un autre goût, et même le silence est devenu doux parce qu’il porte ton nom.<br><br>
+
+        Je pense à toi dans les choses les plus simples, dans un rayon de soleil qui traverse la fenêtre, dans la nuit qui tombe lentement, dans chaque instant où mon cœur se serre et s’apaise en même temps. T’aimer, ce n’est pas seulement ressentir, c’est choisir, chaque jour, de te donner ce que j’ai de plus vrai, même quand les mots tremblent, même quand je ne sais pas comment faire autrement qu’en t’aimant encore plus fort.<br><br>
+
+        Avec toi, j’ai appris que l’amour peut être refuge et tempête, douceur et vertige, mais surtout une évidence. Tu es celui auprès de qui je veux rire, pleurer, grandir, et me perdre parfois, en sachant que je serai toujours retrouvée par ton regard. Tu es mon présent le plus précieux et mon futur le plus rassurant.<br><br>
+
+        En cette Saint-Valentin, je ne te promets pas un amour parfait, mais un amour sincère, profond, vivant. Un amour qui se construit dans les détails, dans les nuits blanches, dans les mains qui se cherchent, dans les « je suis là » murmurés quand tout vacille. Je t’aime d’un amour qui ne crie pas toujours, mais qui reste, qui veille, et qui bat pour toi, aujourd’hui, demain, et bien au-delà.
+    </p>
+</div>
+
+<script>
+const introEnvelope = document.getElementById("introEnvelope");
+const envelope = document.getElementById("envelope");
+const final = document.getElementById("final");
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const video = document.getElementById("valentineVideo");
+
+/* états initiaux */
+envelope.style.display = "none";
+final.style.display = "none";
+
+/* ouverture enveloppe */
+introEnvelope.addEventListener("click", () => {
+    introEnvelope.classList.add("envelope-open");
+
+    setTimeout(() => {
+        introEnvelope.style.display = "none";
+        envelope.style.display = "flex";
+    }, 900);
+});
+
+/* bouton non qui fuit */
+no.addEventListener("mouseover", () => {
+    no.style.transform =
+        `translate(${Math.random() * 120}px, ${Math.random() * 60}px)`;
+});
+
+/* bouton oui */
+yes.addEventListener("click", () => {
+    envelope.style.display = "none";
+    final.style.display = "flex";
+    video.play().catch(() => {});
+});
+</script>
+
+</body>
+</html>
